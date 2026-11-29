@@ -68,9 +68,9 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-    private const string ENGINEER = "Engineer";
-    private const string ACCOUNTANT = "Accountant";
-    private const string MANUAL_LABORER = "Manual laborer";
+    public static string ENGINEER = "Engineer";
+    public static string ACCOUNTANT = "Accountant";
+    public static string MANUAL_LABORER = "Manual laborer";
 
     private static readonly List<string> DEFAULT_CATEGORIES = new()
     {
