@@ -23,4 +23,9 @@ public class BlueText : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         _text.fontStyle = DEFAULT_FONT_STYLE;
     }
+
+    private void OnDisable()
+    {
+        _text.fontStyle = DEFAULT_FONT_STYLE;
+    }
 }
