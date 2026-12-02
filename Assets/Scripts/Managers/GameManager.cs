@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -36,7 +37,7 @@ public class GameManager : MonoBehaviour
 
         if (_spawnEventsRandomly && i >= _randomSpawnInterval)
         {
-            if (Random.Range(0, 1) == 1)
+            if (Random.Range(0, 2) == 1)
             {
                 SpawnRandomEvent();
             }
@@ -61,13 +62,13 @@ public class GameManager : MonoBehaviour
                 }
                 break;
             case 1:
-                if (money >= 30)
+                if (money >= 10)
                 {
                     MilestoneTwo();
                 }
                 break;
             case 2:
-                if (money >= 50)
+                if (money >= 25)
                 {
                     MilestoneThree();
                 }
@@ -99,8 +100,24 @@ public class GameManager : MonoBehaviour
 
     private void SpawnRandomEvent()
     {
-        // TODO: impl
-        Debug.Log("spawn random event");
+        Mapping mapping;
+
+        string activity = RANDOM_ACTIVITIES.Keys.ElementAt(Random.Range(0, RANDOM_ACTIVITIES.Keys.Count));
+        int cost = RANDOM_ACTIVITIES[activity];
+
+        float chance = Random.Range(0f, 1f);
+        if (chance < 0.33f)
+        {
+            string name = RANDOM_NAMES.ElementAt(Random.Range(0, RANDOM_NAMES.Count));
+            mapping = new(activity, cost, name, DEFAULT_CATEGORIES);
+        }
+        else
+        {
+            mapping = new(activity, cost);
+        }
+
+        _spendManager.SpawnSpendOption(mapping);
+
     }
     #endregion
 
@@ -412,7 +429,8 @@ public class GameManager : MonoBehaviour
         {"Play pickleball", 12 },
         {"Pick up art supplies", 42 },
         {"Thrift", 27 },
-        {"Start a new book", 17 }
+        {"Start a new book", 17 },
+        {"Attend a pottery class", 40 }
     };
 
     private readonly Dictionary<string, int> RANDOM_ACTIVITIES_TIER_1 = new()
@@ -427,7 +445,8 @@ public class GameManager : MonoBehaviour
         {"Join a climbing gym", 200 },
         {"Replace an old PC part", 650 },
         {"Attend a concert", 575 },
-        {"Fly to Paris", 800 }
+        {"Fly to Paris", 800 },
+        {"Explore the city", 110 }
     };
 
     private readonly Dictionary<string, int> RANDOM_ACTIVITIES_TIER_2 = new()
@@ -435,8 +454,21 @@ public class GameManager : MonoBehaviour
         {"Buy a sports car", 91000 },
         {"Fly first class to Kyoto", 17000 },
         {"Book a private jet", 35000 },
-        {"Buy a cameo in Dune", 500000 },
-        {"Buy a yacht", 150000 }
+        {"Buy a cameo in a movie", 500000 },
+        {"Buy a yacht", 150000 },
+        {"Put a politician in your pocket", 750000 },
+        {"Adopt 10 cockatoos", 17000 },
+        {"Install a shark tank", 45000 },
+        {"Tame a jaguar", 17000 },
+        {"Tour the Mariana Trench", 37000 }
+    };
+
+    private readonly Dictionary<string, int> RANDOM_ACTIVITIES_TIER_3 = new()
+    {
+        {"Buy a moon base", 5000000 },
+        {"Buy a mountain", 7000000 },
+        {"Buy a country", 1000000000 },
+        {"Buy an army", 9000000 }
     };
     #endregion
 }

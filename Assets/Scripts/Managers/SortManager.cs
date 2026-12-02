@@ -20,4 +20,6 @@ public class SortManager : MonoBehaviour
             category.Init(categoryName);
         }
     }
+
+    // TODO: destroy old categories
 }
