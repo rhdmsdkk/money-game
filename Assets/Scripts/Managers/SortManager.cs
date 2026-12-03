@@ -21,5 +21,14 @@ public class SortManager : MonoBehaviour
         }
     }
 
-    // TODO: destroy old categories
+    private void OnDisable()
+    {
+        foreach (Transform child in transform)
+        {
+            if (child.name != "Sort Panel")
+            {
+                Destroy(child.gameObject);
+            }
+        }
+    }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -9,6 +10,7 @@ public class GameManager : MonoBehaviour
 
     private int _milestone = 0;
     private bool _spawnEventsRandomly = false;
+    private int _happiness = 0;
 
     private void Start()
     {
@@ -43,7 +45,7 @@ public class GameManager : MonoBehaviour
             }
 
             i = 0f;
-            _randomSpawnInterval = Random.Range(7f, 12f);
+            _randomSpawnInterval = Random.Range(4f, 7f);
         }
     }
 
@@ -73,6 +75,24 @@ public class GameManager : MonoBehaviour
                     MilestoneThree();
                 }
                 break;
+            case 3:
+                if (money >= 100)
+                {
+                    MilestoneFour();
+                }
+                break;
+            case 4:
+                if (money >= 10000)
+                {
+                    MilestoneFive();
+                }
+                break;
+            case 5:
+                if (money >= 1000000)
+                {
+                    MilestoneSix();
+                }
+                break;
         }
     }
 
@@ -94,6 +114,27 @@ public class GameManager : MonoBehaviour
     private void MilestoneThree()
     {
         _spendManager.SpawnSpendOption(MILESTONE_THREE);
+
+        _milestone += 1;
+    }
+
+    private void MilestoneFour()
+    {
+        RANDOM_ACTIVITIES.AddRange(RANDOM_ACTIVITIES_TIER_1);
+
+        _milestone += 1;
+    }
+
+    private void MilestoneFive()
+    {
+        RANDOM_ACTIVITIES.AddRange(RANDOM_ACTIVITIES_TIER_2);
+
+        _milestone += 1;
+    }
+
+    private void MilestoneSix()
+    {
+        RANDOM_ACTIVITIES.AddRange(RANDOM_ACTIVITIES_TIER_3);
 
         _milestone += 1;
     }
@@ -404,7 +445,7 @@ public class GameManager : MonoBehaviour
         "Darren",
     };
 
-    private readonly Dictionary<string, int> RANDOM_ACTIVITIES = new()
+    private Dictionary<string, int> RANDOM_ACTIVITIES = new()
     {
         {"See a movie",  15 },
         {"Buy flowers", 12 },
