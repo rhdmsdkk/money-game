@@ -4,6 +4,7 @@ public class PeopleManager : MonoBehaviour
 {
     [SerializeField] private GameObject _peoplePrefab;
     [SerializeField] private SortManager _sortManager;
+    [SerializeField] private GameManager _gameManager;
 
     private People _activePeople;
     private int _numPeople = 0;
@@ -42,6 +43,11 @@ public class PeopleManager : MonoBehaviour
 
     public void SpawnPeople(Mapping mapping)
     {
+        if (_numPeople >= 9)
+        {
+            return;
+        }
+
         _numPeople += 1;
 
         Vector3 peoplePosition = new(0f, SPAWN_DEFAULT_VALUE - (SPAWN_DISTANCE_MULTIPLIER * (_numPeople - 1)), 0f);

@@ -354,6 +354,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _peoplePrefab: {fileID: 5234482311531142253, guid: f85b23223444b0e4999b316d6c52c78e, type: 3}
   _sortManager: {fileID: 1045578531}
+  _gameManager: {fileID: 345688668}
 --- !u!1 &345688666
 GameObject:
   m_ObjectHideFlags: 0

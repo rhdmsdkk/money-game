@@ -7,15 +7,18 @@ public class GameManager : MonoBehaviour
 {
     private SpendManager _spendManager;
     private MoneyManager _moneyManager;
+    private PeopleManager _peopleManager;
 
     private int _milestone = 0;
     private bool _spawnEventsRandomly = false;
-    private int _happiness = 0;
+    private bool _spawnPeopleRandomly = false;
+    private float _spawnPeopleChance = 0f;
 
     private void Start()
     {
         _spendManager = FindAnyObjectByType<SpendManager>();
         _moneyManager = FindAnyObjectByType<MoneyManager>();
+        _peopleManager = FindAnyObjectByType<PeopleManager>();
 
         _spendManager.SpawnSpendOption(INIT);
     }
@@ -26,10 +29,14 @@ public class GameManager : MonoBehaviour
 
     float i = 0f;
     float _randomSpawnInterval = 4f;
+
+    float n = 0f;
+    float _randomPeopleInterval = 5f;
     private void Update()
     {
         t += Time.deltaTime;
         i += Time.deltaTime;
+        n += Time.deltaTime;
 
         if (t >= _checkMoneyInterval)
         {
@@ -46,6 +53,16 @@ public class GameManager : MonoBehaviour
 
             i = 0f;
             _randomSpawnInterval = Random.Range(4f, 7f);
+        }
+
+        if (_spawnPeopleRandomly && n >= _randomPeopleInterval)
+        {
+            if (Random.Range(0f, 1f) <= _spawnPeopleChance)
+            {
+                SpawnRandomPerson();
+            }
+
+            n = 0f;
         }
     }
 
@@ -98,8 +115,8 @@ public class GameManager : MonoBehaviour
 
     private void MilestoneOne()
     {
-        _spendManager.SpawnSpendOption(MILESTONE_ONE_I);
-        _spendManager.SpawnSpendOption(MILESTONE_ONE_II);
+        _spendManager.AddToQueue(MILESTONE_ONE_I);
+        _spendManager.AddToQueue(MILESTONE_ONE_II);
 
         _milestone += 1;
     }
@@ -113,7 +130,7 @@ public class GameManager : MonoBehaviour
 
     private void MilestoneThree()
     {
-        _spendManager.SpawnSpendOption(MILESTONE_THREE);
+        _spendManager.AddToQueue(MILESTONE_THREE);
 
         _milestone += 1;
     }
@@ -122,12 +139,18 @@ public class GameManager : MonoBehaviour
     {
         RANDOM_ACTIVITIES.AddRange(RANDOM_ACTIVITIES_TIER_1);
 
+        _spawnPeopleRandomly = true;
+        _spendManager.AddToQueue(RECRUITER_ONE);
+
         _milestone += 1;
     }
 
     private void MilestoneFive()
     {
         RANDOM_ACTIVITIES.AddRange(RANDOM_ACTIVITIES_TIER_2);
+
+        _spendManager.AddToQueue(RECRUITER_TWO);
+        _spendManager.AddToQueue(RECRUITER_TWO_I);
 
         _milestone += 1;
     }
@@ -158,19 +181,38 @@ public class GameManager : MonoBehaviour
         }
 
         _spendManager.SpawnSpendOption(mapping);
+    }
 
+    private void SpawnRandomPerson()
+    {
+        string name = RANDOM_NAMES.ElementAt(Random.Range(0, RANDOM_NAMES.Count));
+        Mapping mapping = new("", 1, name, DEFAULT_CATEGORIES);
+        _peopleManager.SpawnPeople(mapping);
+    }
+    #endregion
+
+    #region Helpers
+    public void IncreaseSpawnPeopleChange()
+    {
+        _spawnPeopleChance += 0.2f;
     }
     #endregion
 
     public static string ENGINEER = "Engineer";
     public static string ACCOUNTANT = "Accountant";
     public static string MANUAL_LABORER = "Manual laborer";
+    public static string RECRUITER = "Recruiter";
 
     private static readonly List<string> DEFAULT_CATEGORIES = new()
     {
         ENGINEER,
         ACCOUNTANT,
         MANUAL_LABORER
+    };
+
+    private static readonly List<string> RECRUITER_CATEGORY = new()
+    {
+        RECRUITER
     };
 
     #region Hardcoded Encounters
@@ -183,6 +225,11 @@ public class GameManager : MonoBehaviour
 
     // MILESTONE TWO
     private readonly Mapping MILESTONE_THREE = new("Get a golf club membership", 75, "Byron", DEFAULT_CATEGORIES);
+
+    // RECRUITER
+    private readonly Mapping RECRUITER_ONE = new("Network at a corporate bar", 500, "Eliza", RECRUITER_CATEGORY);
+    private readonly Mapping RECRUITER_TWO = new("Establish a monopoly", 15000, "Warden", RECRUITER_CATEGORY);
+    private readonly Mapping RECRUITER_TWO_I = new("Poach a scientist", 17000, "Loren", RECRUITER_CATEGORY);
 
     // RANDOM ATTRIBUTES
     private readonly HashSet<string> RANDOM_NAMES = new()
