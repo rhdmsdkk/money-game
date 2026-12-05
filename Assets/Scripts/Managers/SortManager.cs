@@ -36,4 +36,13 @@ public class SortManager : MonoBehaviour
             }
         }
     }
+
+    public void AutoSort(Mapping mapping)
+    {
+        int i = Random.Range(0, mapping.categories.Count);
+
+        Category category = Instantiate(_categoryPrefab, transform.position, Quaternion.identity, transform).GetComponent<Category>();
+        category.Init(mapping.categories[i]);
+        category.Select();
+    }
 }

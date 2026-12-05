@@ -67,4 +67,14 @@ public class PeopleManager : MonoBehaviour
             child.position = transform.position + spendOptionPosition;
         }
     }
+
+    public void AutoSortPerson()
+    {
+        People people = GetComponentInChildren<People>();
+
+        if (people != null)
+        {
+            people.AutoSort();
+        }
+    }
 }

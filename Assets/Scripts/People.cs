@@ -44,4 +44,11 @@ public class People : MonoBehaviour, IPointerClickHandler
     {
         _text.color = BLUE;
     }
+
+    public void AutoSort()
+    {
+        _peopleManager.SetActivePeople(this);
+        _sortManager.Clear();
+        _sortManager.AutoSort(_mapping);
+    }
 }

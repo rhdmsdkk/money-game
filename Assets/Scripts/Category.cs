@@ -27,6 +27,11 @@ public class Category : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        Select();
+    }
+
+    public void Select()
+    {
         _peopleManager.ClearActivePeople();
         _revenueManager.UpdateDirectory(_category);
 

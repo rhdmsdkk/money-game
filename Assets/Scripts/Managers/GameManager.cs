@@ -31,7 +31,7 @@ public class GameManager : MonoBehaviour
     float _randomSpawnInterval = 4f;
 
     float n = 0f;
-    float _randomPeopleInterval = 5f;
+    float _randomPeopleInterval = 4f;
     private void Update()
     {
         t += Time.deltaTime;

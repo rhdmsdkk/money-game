@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -10,7 +11,7 @@ public class RevenueManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI _text;
 
     private MoneyManager _moneyManager;
-    private readonly Dictionary<string, int> _directory = new();
+    [NonSerialized] public readonly Dictionary<string, int> _directory = new();
 
     private float _balanceMultiplier = 1f;
 
