@@ -667,7 +667,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0dbbbb0bc39739a4580e798526586b42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ENGINEER_CD: 0.1
+  ENGINEER_CD: 3
   ACCOUNTANT_CD: 5
   MANUAL_LABORER_CD: 7
   _text: {fileID: 4758201479421734879}

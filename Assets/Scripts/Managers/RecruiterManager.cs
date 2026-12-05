@@ -14,17 +14,20 @@ public class RecruiterManager : MonoBehaviour
     }
 
     private float i = 0f;
-    private float _sortInterval = 5f;
+    private float _sortInterval = 6f;
     private void Update()
     {
-        i += Time.deltaTime;
-
-        if (_revenueManager._directory.TryGetValue(GameManager.RECRUITER, out _numRecruiters) && i >= _sortInterval)
+        if (_revenueManager._directory.TryGetValue(GameManager.RECRUITER, out _numRecruiters))
         {
-            _peopleManager.AutoSortPerson();
-            CheckSortSpeed();
+            i += Time.deltaTime;
 
-            i = 0f;
+            if (i >= _sortInterval)
+            {
+                _peopleManager.AutoSortPerson();
+                CheckSortSpeed();
+
+                i = 0f;
+            }
         }
     }
 
@@ -33,10 +36,10 @@ public class RecruiterManager : MonoBehaviour
         switch (_numRecruiters)
         {
             case 2:
-                _sortInterval = 3.5f;
+                _sortInterval = 4.5f;
                 break;
             case 3:
-                _sortInterval = 2f;
+                _sortInterval = 2.5f;
                 break;
         }
     }
