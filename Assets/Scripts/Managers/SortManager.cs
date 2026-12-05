@@ -23,6 +23,11 @@ public class SortManager : MonoBehaviour
 
     private void OnDisable()
     {
+        Clear();
+    }
+
+    public void Clear()
+    {
         foreach (Transform child in transform)
         {
             if (child.name != "Sort Panel")

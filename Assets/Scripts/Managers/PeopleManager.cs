@@ -4,7 +4,6 @@ public class PeopleManager : MonoBehaviour
 {
     [SerializeField] private GameObject _peoplePrefab;
     [SerializeField] private SortManager _sortManager;
-    [SerializeField] private GameManager _gameManager;
 
     private People _activePeople;
     private int _numPeople = 0;

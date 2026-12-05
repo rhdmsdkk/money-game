@@ -192,7 +192,7 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Helpers
-    public void IncreaseSpawnPeopleChange()
+    public void IncreaseSpawnPeopleChance()
     {
         _spawnPeopleChance += 0.2f;
     }

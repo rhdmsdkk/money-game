@@ -31,6 +31,7 @@ public class People : MonoBehaviour, IPointerClickHandler
     public void OnPointerClick(PointerEventData eventData)
     {
         _peopleManager.SetActivePeople(this);
+        _sortManager.Clear();
         _sortManager.Init(_mapping);
     }
 

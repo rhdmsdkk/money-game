@@ -9,12 +9,14 @@ public class Category : MonoBehaviour, IPointerClickHandler
     private TextMeshProUGUI _text;
     private RevenueManager _revenueManager;
     private PeopleManager _peopleManager;
+    private GameManager _gameManager;
 
     private void Awake()
     {
         _text = GetComponent<TextMeshProUGUI>();
         _revenueManager = FindAnyObjectByType<RevenueManager>();
         _peopleManager = FindAnyObjectByType<PeopleManager>();
+        _gameManager = FindAnyObjectByType<GameManager>();
     }
 
     public void Init(string category)
@@ -27,5 +29,10 @@ public class Category : MonoBehaviour, IPointerClickHandler
     {
         _peopleManager.ClearActivePeople();
         _revenueManager.UpdateDirectory(_category);
+
+        if (_text.text == "Recruiter")
+        {
+            _gameManager.IncreaseSpawnPeopleChance();
+        }
     }
 }
